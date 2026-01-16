@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мой сайт{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+{% block header %}
+<header class="site-header">
+    <div class="header-container">
+        <a href="/kits/{{ user_id }}" class="nav-link">Наборы</a>
+        <a href="/purchases/{{ user_id }}" class="nav-link">История покупок</a>
+        <a href="/" class="nav-link logout">Выход</a>
+    </div>
+</header>
+{% endblock %}
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="site-content">
+    {% block content %}{% endblock %}
+</main>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Покупки{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Покупки</h1>
+
+{% if purchases %}
+<div class="purchases-grid">
+    {% for purchase in purchases %}
+    <div class="purchase-card">
+        <div class="purchase-image">
+            <img src="{{ url_for('static', path='img/kits/' ~ purchase.kit_id ~ '.jpg') }}"
+                 alt="{{ purchase.kit_name or purchase.kit_id }}"
+                 onerror="this.onerror=null; this.src='{{ url_for('static', path='img/no-image.jpg') }}';">
+        </div>
+        <div class="purchase-info">
+            <div class="purchase-kit">
+                <strong>Набор:</strong> {{ purchase.kit_name }}
+            </div>
+            <div class="purchase-quantity">
+                <strong>Количество покупок:</strong> {{ purchase.purchase_count }}
+            </div>
+            <div class="purchase-time">
+                <strong>Общее количество купленных наборов:</strong> {{ purchase.total_quantity }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-message">Покупок нет.</p>
+{% endif %}
+
+{% endblock %}

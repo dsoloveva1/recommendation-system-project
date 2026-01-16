@@ -1,0 +1,307 @@
+/* ===== Общие настройки ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: #2c3e50;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Header ===== */
+.site-header {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 12px 20px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    color: #ecf0f1;
+    font-weight: bold;
+}
+
+.nav-link.logout {
+    margin-left: auto;
+    color: #e74c3c;
+}
+
+/* ===== Main content ===== */
+.site-content {
+    width: 900px;
+    margin: 20px auto;
+}
+
+/* ===== Page titles ===== */
+h1, h2 {
+    color: #2c3e50;
+}
+
+/* ===== Forms ===== */
+.form-card {
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    max-width: 400px;
+    margin: 20px auto;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input[type="text"], input[type="password"] {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px;
+    background-color: #3498db;
+    color: #fff;
+    border: 1px solid #2980b9;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* ===== Login error ===== */
+.login-error {
+    color: #e74c3c;
+    font-size: 13px;
+}
+
+
+
+
+/* ===== Страница kits ===== */
+
+.kits-page {
+    display: flex;
+    gap: 20px;
+}
+
+/* Левая колонка (Все наборы) */
+.kits-left {
+    flex: 0 0 75%;
+    padding-right: 20px; /* отступ от линии */
+    border-right: 2px solid #ccc; /* вертикальная линия */
+}
+
+/* Правая колонка (Рекомендации) */
+.kits-right {
+    flex: 0 0 25%;
+    padding-left: 20px; /* отступ от линии */
+}
+
+/* ===== Остальной CSS карточек ===== */
+.kits-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.recommended-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kit-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+}
+
+.kit-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.kit-image {
+    width: 100%;
+    height: 150px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kit-image img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.kit-info {
+    padding: 10px;
+}
+
+.kit-name {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: #34495e;
+}
+
+.kit-subject {
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+.kit-description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.kit-footer {
+    border-top: 1px solid #eee;
+    padding-top: 5px;
+}
+
+.kit-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* ===== Empty message ===== */
+.kit-empty {
+    padding: 12px;
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+    color: #777;
+    font-style: italic;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 900px) {
+    .kits-page {
+        flex-direction: column;
+    }
+    .kits-left, .kits-right {
+        flex: 1 1 100%;
+        border-right: none; /* убрать линию на маленьких экранах */
+        padding: 0;
+    }
+    .kits-grid {
+        justify-content: center;
+    }
+    .recommended-grid {
+        align-items: center;
+    }
+}
+
+
+
+
+
+
+
+/* ===== Page title ===== */
+.page-title {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* ===== Empty message ===== */
+.empty-message {
+    padding: 12px;
+    background-color: #fafafa;
+    border: 1px solid #ddd;
+    color: #777;
+    font-style: italic;
+}
+
+/* ===== Purchases Grid ===== */
+.purchases-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* ===== Purchase Card ===== */
+.purchase-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 200px; /* фиксированная ширина карточки */
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+}
+
+.purchase-card:hover {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ===== Image ===== */
+.purchase-image {
+    width: 100%;
+    height: 150px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.purchase-image img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* ===== Info inside Card ===== */
+.purchase-info {
+    padding: 10px;
+}
+
+.purchase-info div {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.purchase-info strong {
+    color: #34495e;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 600px) {
+    .purchase-card {
+        width: calc(50% - 16px);
+    }
+}
+
+@media (min-width: 900px) {
+    .purchase-card {
+        width: calc(33.333% - 16px);
+    }
+}
+

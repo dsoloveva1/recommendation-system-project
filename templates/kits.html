@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Наборы{% endblock %}
+
+{% block content %}
+
+<div class="kits-page">
+
+    <!-- ===== Левая колонка: Все наборы ===== -->
+    <div class="kits-left">
+        <h2 class="section-title">Все наборы</h2>
+        <div class="kits-grid">
+            {% for kit in all_kits %}
+            <div class="kit-card">
+                <div class="kit-image">
+                    <img src="{{ url_for('static', path='img/kits/' ~ kit.kit_id ~ '.jpg') }}"
+                         alt="{{ kit.name }}"
+                         onerror="this.onerror=null; this.src='{{ url_for('static', path='img/no-image.jpg') }}';">
+                </div>
+                <div class="kit-info">
+                    <h3 class="kit-name">{{ kit.name }}</h3>
+                    <div class="kit-subject">{{ kit.subject }}</div>
+                    <div class="kit-footer">
+                        <span class="kit-price">{{ kit.price }} ₽</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ===== Правая колонка: Рекомендации ===== -->
+    <div class="kits-right">
+        <h2 class="section-title">Рекомендации</h2>
+        {% if recommended_kits %}
+        <div class="recommended-grid">
+            {% for kit in recommended_kits %}
+            <div class="kit-card">
+                <div class="kit-image">
+                    <img src="{{ url_for('static', path='img/kits/' ~ kit.kit_id ~ '.jpg') }}"
+                         alt="{{ kit.name }}"
+                         onerror="this.onerror=null; this.src='{{ url_for('static', path='img/no-image.jpg') }}';">
+                </div>
+                <div class="kit-info">
+                    <h3 class="kit-name">{{ kit.name }}</h3>
+                    <div class="kit-subject">{{ kit.subject }}</div>
+                    <div class="kit-footer">
+                        <span class="kit-price">{{ kit.price }} ₽</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="kit-empty">Нет рекомендаций для этого пользователя</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

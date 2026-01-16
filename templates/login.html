@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block header %}{% endblock %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+
+<form id="login-form" class="form-card">
+    <input id="username" type="text" placeholder="Имя пользователя">
+    <input id="password" type="password" placeholder="Пароль">
+    <button type="button" onclick="login()">Войти</button>
+    <div id="login-error" class="login-error"></div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/app.js') }}"></script>
+{% endblock %}
